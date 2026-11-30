@@ -31,13 +31,19 @@ Do not touch the stick for the first second after switching on: its centre is me
 
 | Example | What is built | What is learned |
 |---|---|---|
+| 00_HardwareCheck | Stick, buttons, touch, sound, battery and brightness on one screen | Start here: is everything working? |
 | 01_FirstPixel | A ship flying left and right | Coordinates and colours |
 | 02_StickShip | A ship that follows the stick, stars | Variables and the game loop |
 | 03_ButtonsAndSound | Shots, a bomb, sound on/off | Conditions and events |
+| 04_CatchStars | Catch falling stars with a basket | Collisions, score and counters |
+| 05_EnemyWave | A wave of 24 enemies, faster every wave | Arrays, loops and random numbers |
+| 06_HighScore | Dodge the blocks; the record survives switching off | Functions and saving data |
 | 07_TouchDraw | Drawing with a finger, colour bar | Touch coordinates |
 | 08_DuelForTwo | A duel between two consoles: shots fly over to the other screen | Sending messages over the radio |
+| 09_RadioPing | Press A, the other console beeps in your colour | The smallest radio program |
+| 10_PongForTwo | One ball, two screens, first to 7 | Handing over the game between consoles |
 
-Examples 4–6 (collisions and score, many objects, high score) are next.
+Testing on the hardware, in this order: 00 on one console, then 01–07, then 09 on two consoles (does the radio work?), then 08 and 10.
 
 ## What is in `kodeck`
 
@@ -61,7 +67,7 @@ Pins and settings (colour inversion, stick axes, touch orientation) are in `src/
 
 ## Status
 
-Alpha: compiled with esp32 core 3.3.13 and 4.0.0; to be tested on the test bench and on board v0.5. The memory card is not part of the library yet.
+Alpha: every example compiles with esp32 core 3.3.13 and 4.0.0; testing on the test bench and on board v0.5 is next. The memory card is not part of the library yet. Found a problem? Open an issue or write in the Kodeck Discord: https://discord.gg/yqZJzbS3y
 
 ## Licence
 
