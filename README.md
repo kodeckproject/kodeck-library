@@ -65,6 +65,8 @@ Alpha: compiled with esp32 core 3.3.13 and 4.0.0; to be tested on the test bench
 
 ## Licence
 
-For Kodeck owners: the library may be used and changed for personal use and for teaching, but not published or passed on. Programs you write with it belong to you. Full licence terms are being prepared.
+The Kodeck library, the examples and the test sketch are open source under the MIT licence (see `LICENSE`): use, change and share them freely, including in your own projects and products.
+
+The design files of the Kodeck console itself (circuit board, case and assembly instructions) are not part of this repository; they come with the console.
 
 https://kodeck.tech
