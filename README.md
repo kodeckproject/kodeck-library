@@ -1,6 +1,8 @@
-# Kodeck library (alpha 0.1.0)
+# Kodeck library (alpha)
 
-Library for Kodeck, a handheld ESP32-S3 console for learning to program. Screen, stick, buttons, touch, sound, battery, saving and console-to-console radio, behind one object called `kodeck`.
+[![Compile examples](https://github.com/kodeckproject/kodeck-library/actions/workflows/compile.yml/badge.svg)](https://github.com/kodeckproject/kodeck-library/actions/workflows/compile.yml)
+
+Library for Kodeck, a handheld ESP32-S3 console for learning to program. Screen, stick, buttons, touch, sound, battery, saving, memory card and console-to-console radio, behind one object called `kodeck`.
 
 ```cpp
 #include <Kodeck.h>
@@ -21,7 +23,7 @@ void loop() {
 
 1. Arduino IDE 2, board package **esp32 by Espressif Systems** 3.3 or newer (4.0 also works).
 2. Library Manager: install **LovyanGFX**.
-3. Copy this folder to `Documents/Arduino/libraries/Kodeck`, or use Sketch → Include Library → Add .ZIP Library.
+3. Download the library (a version from [Releases](https://github.com/kodeckproject/kodeck-library/releases), or Code → Download ZIP for the newest code) and add it with Sketch → Include Library → Add .ZIP Library. You can also copy the folder to `Documents/Arduino/libraries/Kodeck`.
 4. Tools: Board **ESP32S3 Dev Module**, PSRAM **OPI PSRAM**, Flash Size **16MB**, USB CDC On Boot **Enabled**.
 5. File → Examples → Kodeck.
 
@@ -42,8 +44,9 @@ Do not touch the stick for the first second after switching on: its centre is me
 | 08_DuelForTwo | A duel between two consoles: shots fly over to the other screen | Sending messages over the radio |
 | 09_RadioPing | Press A, the other console beeps in your colour | The smallest radio program |
 | 10_PongForTwo | One ball, two screens, first to 7 | Handing over the game between consoles |
+| 11_MemoryCard | Files on the card, notes, a picture from the card | Reading and writing files |
 
-Testing on the hardware, in this order: 00 on one console, then 01–07, then 09 on two consoles (does the radio work?), then 08 and 10.
+Testing on the hardware, in this order: 00 on one console, then 01–07, then 09 on two consoles (does the radio work?), then 08 and 10. Example 11 needs a FAT32 microSD card; it writes only into the `kodeck` folder, and only when you press A.
 
 ## What is in `kodeck`
 
@@ -60,6 +63,8 @@ Testing on the hardware, in this order: 00 on one console, then 01–07, then 09
 | `kodeck.battery.volts()`, `percent()`, `usb()` | Battery and charger |
 | `kodeck.brightness(0…255)`, `kodeck.setFps(n)`, `kodeck.fps()` | Screen brightness and frame rate |
 | `kodeck.radio.begin("GAME")`, `send(msg)`, `receive(msg, &from)`, `players()` | Messages to other consoles nearby over ESP-NOW, no router needed |
+| `kodeck.card.ok()`, `writeText(path, text)`, `appendText(path, text)`, `readText(path)` | Text files on the microSD card; folders are made for you |
+| `kodeck.card.drawImage("/kodeck/title.png", x, y)`, `list(folder, names, max)`, `exists`, `remove` | Pictures (.png, .jpg, .bmp) onto `kodeck.screen`, lists of files |
 
 Colours: `BLACK`, `WHITE`, `GREY`, `DARKGREY`, `RED`, `GREEN`, `BLUE`, `NAVY`, `CYAN`, `YELLOW`, `ORANGE`, `PURPLE`, `PINK`.
 
@@ -67,7 +72,11 @@ Pins and settings (colour inversion, stick axes, touch orientation) are in `src/
 
 ## Status
 
-Alpha: every example compiles with esp32 core 3.3.13 and 4.0.0; testing on the test bench and on board v0.5 is next. The memory card is not part of the library yet. Found a problem? Open an issue or write in the Kodeck Discord: https://discord.gg/yqZJzbS3y
+Alpha. Version 0.1.0 is the first release: examples 00–10 compile with esp32 core 3.3.13 and 4.0.0; testing on the test bench and on board v0.5 is next.
+
+In development for 0.2.0: memory card support (`kodeck.card`, example 11). It compiles, but has not been tested on hardware yet. The card shares the display's wires, so each card call briefly takes them over; use the card between levels or on a button press, not in every frame.
+
+Every change is compiled automatically on both cores (see the badge at the top). Found a problem? Open an issue or write in the Kodeck Discord: https://discord.gg/yqZJzbS3y
 
 ## Licence
 
