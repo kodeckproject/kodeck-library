@@ -1,4 +1,4 @@
-// Kodeck library, version 0.1.0 (alpha)
+// Kodeck library, version 0.2.0 (alpha)
 //
 // Everything a Kodeck program needs, behind one object called `kodeck`:
 //
@@ -25,6 +25,7 @@
 //   kodeck.sound.noise(300)                 explosion-like noise
 //   kodeck.save("best", score), kodeck.load("best")      numbers that survive switching off
 //   kodeck.battery.percent(), kodeck.battery.usb()
+//   kodeck.card.readText("/kodeck/notes.txt")  files on the microSD card (see KodeckCard.h)
 //   kodeck.radio       messages to other consoles nearby, without a router (see KodeckRadio.h)
 //
 // Board settings in the Arduino IDE: "ESP32S3 Dev Module", PSRAM: "OPI PSRAM",
@@ -36,6 +37,7 @@
 #include <Arduino.h>
 #include <LovyanGFX.hpp>
 
+#include "KodeckCard.h"
 #include "KodeckConfig.h"
 #include "KodeckRadio.h"
 
@@ -147,6 +149,7 @@ class Kodeck {
   KodeckSound sound;
   KodeckBattery battery;
   KodeckRadio radio;
+  KodeckCard card;
 
   static constexpr int WIDTH = 320;
   static constexpr int HEIGHT = 240;

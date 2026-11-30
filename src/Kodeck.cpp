@@ -208,6 +208,8 @@ bool Kodeck::begin() {
   if (_begun) return true;
   Serial.begin(115200);
 
+  pinMode(kd::PIN_SD_CS, OUTPUT);
+  digitalWrite(kd::PIN_SD_CS, HIGH);  // the memory card shares the display's wires: keep it quiet
   lcd.init();
   lcd.setRotation(kd::LCD_ROTATION);
   lcd.setBrightness(_brightness);
@@ -257,6 +259,7 @@ void Kodeck::update() {
 }
 
 void Kodeck::show() {
+  if (card.busy()) card.end();  // the display needs its wires back
   if (screen.getBuffer()) screen.pushSprite(0, 0);
 
   uint32_t now = millis();
