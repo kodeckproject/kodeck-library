@@ -30,8 +30,7 @@
 // Board settings in the Arduino IDE: "ESP32S3 Dev Module", PSRAM: "OPI PSRAM",
 // Flash Size: "16MB", USB CDC On Boot: "Enabled".
 //
-// For Kodeck owners: this library may be used and changed for personal use and for teaching,
-// but not published or passed on. Programs you write with it belong to you.
+// Open source under the MIT licence (see LICENSE). https://kodeck.tech
 #pragma once
 
 #include <Arduino.h>
