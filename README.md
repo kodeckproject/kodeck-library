@@ -1,0 +1,70 @@
+# Kodeck library (alpha 0.1.0)
+
+Library for Kodeck, a handheld ESP32-S3 console for learning to program. Screen, stick, buttons, touch, sound, battery, saving and console-to-console radio, behind one object called `kodeck`.
+
+```cpp
+#include <Kodeck.h>
+
+void setup() {
+  kodeck.begin();
+}
+
+void loop() {
+  kodeck.screen.fillScreen(BLACK);
+  kodeck.screen.fillCircle(160 + kodeck.stick.x, 120 + kodeck.stick.y, 20, ORANGE);
+  if (kodeck.pressed(BUTTON_A)) kodeck.sound.beep(880, 100);
+  kodeck.show();
+}
+```
+
+## Install
+
+1. Arduino IDE 2, board package **esp32 by Espressif Systems** 3.3 or newer (4.0 also works).
+2. Library Manager: install **LovyanGFX**.
+3. Copy this folder to `Documents/Arduino/libraries/Kodeck`, or use Sketch → Include Library → Add .ZIP Library.
+4. Tools: Board **ESP32S3 Dev Module**, PSRAM **OPI PSRAM**, Flash Size **16MB**, USB CDC On Boot **Enabled**.
+5. File → Examples → Kodeck.
+
+Do not touch the stick for the first second after switching on: its centre is measured then.
+
+## Examples
+
+| Example | What is built | What is learned |
+|---|---|---|
+| 01_FirstPixel | A ship flying left and right | Coordinates and colours |
+| 02_StickShip | A ship that follows the stick, stars | Variables and the game loop |
+| 03_ButtonsAndSound | Shots, a bomb, sound on/off | Conditions and events |
+| 07_TouchDraw | Drawing with a finger, colour bar | Touch coordinates |
+| 08_DuelForTwo | A duel between two consoles: shots fly over to the other screen | Sending messages over the radio |
+
+Examples 4–6 (collisions and score, many objects, high score) are next.
+
+## What is in `kodeck`
+
+| Call | What it does |
+|---|---|
+| `kodeck.begin()` | Starts everything; call once in `setup()` |
+| `kodeck.screen` | The 320 × 240 picture; all LovyanGFX drawing functions work on it |
+| `kodeck.show()` | Shows the picture, waits for the next frame (30 per second), reads the controls |
+| `kodeck.pressed(BUTTON_A)` / `held` / `released` | Buttons: `BUTTON_A`, `BUTTON_B`, `BUTTON_START`, `BUTTON_SELECT`, `BUTTON_L`, `BUTTON_R` |
+| `kodeck.stick.x`, `kodeck.stick.y` | −100 … 100; y grows downwards like the screen; also `left()`, `right()`, `up()`, `down()` |
+| `kodeck.touch.count`, `.x`, `.y`, `.x2`, `.y2` | Up to two fingers, in screen pixels |
+| `kodeck.sound.beep(freq, ms)`, `slide(from, to, ms)`, `noise(ms)` | Sound effects, up to 4 at a time; `mute(true)`, `setVolume(0.6)` |
+| `kodeck.save("best", n)`, `kodeck.load("best")` | Numbers that survive switching off |
+| `kodeck.battery.volts()`, `percent()`, `usb()` | Battery and charger |
+| `kodeck.brightness(0…255)`, `kodeck.setFps(n)`, `kodeck.fps()` | Screen brightness and frame rate |
+| `kodeck.radio.begin("GAME")`, `send(msg)`, `receive(msg, &from)`, `players()` | Messages to other consoles nearby over ESP-NOW, no router needed |
+
+Colours: `BLACK`, `WHITE`, `GREY`, `DARKGREY`, `RED`, `GREEN`, `BLUE`, `NAVY`, `CYAN`, `YELLOW`, `ORANGE`, `PURPLE`, `PINK`.
+
+Pins and settings (colour inversion, stick axes, touch orientation) are in `src/KodeckConfig.h`. The test bench and circuit board v0.5 use the same pins.
+
+## Status
+
+Alpha: compiled with esp32 core 3.3.13 and 4.0.0; to be tested on the test bench and on board v0.5. The memory card is not part of the library yet.
+
+## Licence
+
+For Kodeck owners: the library may be used and changed for personal use and for teaching, but not published or passed on. Programs you write with it belong to you. Full licence terms are being prepared.
+
+https://kodeck.tech
