@@ -1,7 +1,7 @@
 // Example 4. Collisions and score: catch the falling stars
 //
 // Move the basket with the stick and catch the stars. Every star is a point;
-// three missed stars and the game is over. START plays again.
+// three missed stars and the game is over. Y plays again.
 //
 // The important part is touching(): two rectangles overlap when each one starts
 // before the other one ends, both across and down.
@@ -55,7 +55,7 @@ void loop() {
       if (missed >= 3) gameOver = true;
       newStar();
     }
-  } else if (kodeck.pressed(BUTTON_START)) {
+  } else if (kodeck.pressed(BUTTON_Y)) {
     restart();
   }
 
@@ -79,7 +79,7 @@ void loop() {
     g.setTextSize(2);
     g.drawString("GAME OVER", 160, 100);
     g.setTextSize(1);
-    g.drawString("START: play again", 160, 130);
+    g.drawString("Y: play again", 160, 130);
     g.setTextDatum(top_left);
   }
   kodeck.show();
