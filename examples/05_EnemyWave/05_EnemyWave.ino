@@ -1,7 +1,7 @@
 // Example 5. Many objects: a wave of enemies
 //
 // 24 enemies move together, left and right, and step down at every edge.
-// Shoot them all with A; the next wave is faster. If they reach your ship, START begins again.
+// Shoot them all with A; the next wave is faster. If they reach your ship, Y begins again.
 //
 // The enemies live in arrays: enemyX[i], enemyY[i], enemyAlive[i] for i from 0 to 23.
 // One for-loop moves them all, another one draws them all.
@@ -39,7 +39,7 @@ void setup() {
 
 void loop() {
   if (lost) {
-    if (kodeck.pressed(BUTTON_START)) {
+    if (kodeck.pressed(BUTTON_Y)) {
       lost = false;
       score = 0;
       wave = 1;
@@ -112,7 +112,7 @@ void loop() {
     g.setTextSize(2);
     g.drawString("THEY LANDED", 160, 110);
     g.setTextSize(1);
-    g.drawString("START: try again", 160, 140);
+    g.drawString("Y: try again", 160, 140);
     g.setTextDatum(top_left);
   }
   kodeck.show();
