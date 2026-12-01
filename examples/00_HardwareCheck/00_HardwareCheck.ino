@@ -6,12 +6,12 @@
 //   - touch: a circle under every finger (up to two)
 //   - battery voltage, charge and whether USB power is connected
 //   - frames per second
-// Sound: A beeps, B plays a slide, START plays noise. SELECT changes the brightness.
+// Sound: A beeps, B plays a slide, Y plays noise. X changes the brightness.
 // If something does not respond, see the settings at the end of KodeckConfig.h.
 
 #include <Kodeck.h>
 
-const char* NAMES[BUTTON_COUNT] = {"A", "B", "START", "SELECT", "L", "R"};
+const char* NAMES[BUTTON_COUNT] = {"A", "B", "Y", "X", "L", "R"};
 const uint8_t LEVELS[] = {255, 180, 100, 40};
 int level = 0;
 
@@ -22,8 +22,8 @@ void setup() {
 void loop() {
   if (kodeck.pressed(BUTTON_A)) kodeck.sound.beep(880, 120);
   if (kodeck.pressed(BUTTON_B)) kodeck.sound.slide(300, 1500, 200);
-  if (kodeck.pressed(BUTTON_START)) kodeck.sound.noise(250);
-  if (kodeck.pressed(BUTTON_SELECT)) {
+  if (kodeck.pressed(BUTTON_Y)) kodeck.sound.noise(250);
+  if (kodeck.pressed(BUTTON_X)) {
     level = (level + 1) % 4;
     kodeck.brightness(LEVELS[level]);
   }
@@ -65,9 +65,9 @@ void loop() {
   g.setCursor(150, 162);
   g.print(kodeck.touch.ok() ? "Touch: OK" : "Touch: no answer");
   g.setCursor(150, 178);
-  g.print(kodeck.sound.ok() ? "Sound: OK (A, B, START)" : "Sound: did not start");
+  g.print(kodeck.sound.ok() ? "Sound: OK (A, B, Y)" : "Sound: did not start");
   g.setCursor(150, 194);
-  g.printf("Brightness %d (SELECT)", LEVELS[level]);
+  g.printf("Brightness %d (X)", LEVELS[level]);
 
   // Touch: circles under the fingers
   if (kodeck.touch.count >= 1) g.drawCircle(kodeck.touch.x, kodeck.touch.y, 16, CYAN);
