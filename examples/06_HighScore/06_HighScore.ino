@@ -3,7 +3,7 @@
 // Dodge the falling blocks for as long as you can. The score is the number of seconds.
 // The best score is saved with kodeck.save() and read back with kodeck.load(),
 // so it is still there after the console is switched off.
-//   START  play again      SELECT + START  erase the record
+//   Y      play again      X + Y  erase the record
 //
 // The program is split into small functions: resetGame(), moveBlocks(), drawGame().
 // Each one does one job, which makes the loop() short and easy to read.
@@ -73,7 +73,7 @@ void drawGame() {
     g.drawString(newRecord ? "NEW RECORD!" : "HIT!", 160, 100);
     g.setTextSize(1);
     g.setTextColor(WHITE);
-    g.drawString("START: play again", 160, 130);
+    g.drawString("Y: play again", 160, 130);
     g.setTextDatum(top_left);
   }
 }
@@ -89,8 +89,8 @@ void loop() {
     playerX = constrain(playerX + kodeck.stick.x * 6 / 100.0, 0, 300);
     seconds = (millis() - startTime) / 1000;
     if (moveBlocks()) endGame();
-  } else if (kodeck.pressed(BUTTON_START)) {
-    if (kodeck.held(BUTTON_SELECT)) {  // SELECT + START: erase the record
+  } else if (kodeck.pressed(BUTTON_Y)) {
+    if (kodeck.held(BUTTON_X)) {  // X + Y: erase the record
       best = 0;
       kodeck.save("best", 0);
       kodeck.sound.slide(1200, 200, 300);
