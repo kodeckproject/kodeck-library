@@ -57,7 +57,7 @@ Testing on the hardware, in this order: 00 on one console, then 01–07, then 09
 | `kodeck.begin()` | Starts everything; call once in `setup()` |
 | `kodeck.screen` | The 320 × 240 picture; all LovyanGFX drawing functions work on it |
 | `kodeck.show()` | Shows the picture, waits for the next frame (30 per second), reads the controls |
-| `kodeck.pressed(BUTTON_A)` / `held` / `released` | Buttons: `BUTTON_A`, `BUTTON_B`, `BUTTON_START`, `BUTTON_SELECT`, `BUTTON_L`, `BUTTON_R` |
+| `kodeck.pressed(BUTTON_A)` / `held` / `released` | Buttons: `BUTTON_A`, `BUTTON_B`, `BUTTON_X`, `BUTTON_Y` (a diamond like an Xbox pad: Y top, B right, A bottom, X left) and `BUTTON_L`, `BUTTON_R` on the top edge. The older names `BUTTON_START` (= Y) and `BUTTON_SELECT` (= X) still work |
 | `kodeck.stick.x`, `kodeck.stick.y` | −100 … 100; y grows downwards like the screen; also `left()`, `right()`, `up()`, `down()` |
 | `kodeck.touch.count`, `.x`, `.y`, `.x2`, `.y2` | Up to two fingers, in screen pixels |
 | `kodeck.sound.beep(freq, ms)`, `slide(from, to, ms)`, `noise(ms)` | Sound effects, up to 4 at a time; `mute(true)`, `setVolume(0.6)` |
