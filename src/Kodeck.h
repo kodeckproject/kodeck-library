@@ -57,14 +57,18 @@ static constexpr uint16_t PURPLE   = 0xA01F;
 static constexpr uint16_t PINK     = 0xFB56;
 
 // ---------- Buttons ----------
+// As on the console: A, B, X and Y in a diamond like an Xbox pad (Y top, B right,
+// A bottom, X left), and L and R on the top edge.
 enum KodeckButton : uint8_t {
   BUTTON_A = 0,
   BUTTON_B,
-  BUTTON_START,
-  BUTTON_SELECT,
+  BUTTON_Y,
+  BUTTON_X,
   BUTTON_L,
   BUTTON_R,
-  BUTTON_COUNT
+  BUTTON_COUNT,
+  BUTTON_START = BUTTON_Y,   // older names from the test bench, still accepted
+  BUTTON_SELECT = BUTTON_X
 };
 
 // ---------- Display ----------

@@ -179,8 +179,8 @@ int percentOf(Axis& a, int raw) {
   return (int)lroundf(a.invert ? -v : v);
 }
 
-const int BUTTON_PINS[BUTTON_COUNT] = {kd::PIN_BTN_A, kd::PIN_BTN_B, kd::PIN_BTN_START,
-                                       kd::PIN_BTN_SELECT, kd::PIN_BTN_L, kd::PIN_BTN_R};
+const int BUTTON_PINS[BUTTON_COUNT] = {kd::PIN_BTN_A, kd::PIN_BTN_B, kd::PIN_BTN_Y,
+                                       kd::PIN_BTN_X, kd::PIN_BTN_L, kd::PIN_BTN_R};
 Preferences prefs;
 bool prefsOpen = false;
 }  // namespace

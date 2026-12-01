@@ -28,12 +28,15 @@ constexpr int PIN_STICK_X = 4;
 constexpr int PIN_STICK_Y = 5;
 
 // ---------- Buttons: to GND, internal pull-up ----------
+// Diamond like an Xbox pad: Y top, B right, A bottom, X left. L and R on the top edge.
 constexpr int PIN_BTN_A      = 17;
 constexpr int PIN_BTN_B      = 18;
-constexpr int PIN_BTN_START  = 47;
-constexpr int PIN_BTN_SELECT = 0;   // also BOOT
+constexpr int PIN_BTN_Y      = 47;
+constexpr int PIN_BTN_X      = 0;   // also BOOT: hold X while switching on to reach the bootloader
 constexpr int PIN_BTN_L      = 42;
 constexpr int PIN_BTN_R      = 16;
+constexpr int PIN_BTN_START  = PIN_BTN_Y;  // older names, still accepted
+constexpr int PIN_BTN_SELECT = PIN_BTN_X;
 
 // ---------- Sound: MAX98357A, I2S ----------
 constexpr int PIN_I2S_BCLK = 9;
