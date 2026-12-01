@@ -3,7 +3,7 @@
 // Upload to two consoles. The two screens work like one long table: a ball that leaves
 // the top of your screen enters the top of your friend's screen, flying towards their paddle.
 // The orange bar at the top shows where your friend's paddle is.
-// Miss the ball and your friend gets a point. First to 7 wins; START plays again.
+// Miss the ball and your friend gets a point. First to 7 wins; Y plays again.
 //
 // Only the console that has the ball on its screen moves it. When the ball leaves,
 // it sends a BALL message with the position and speed, so the other console takes over.
@@ -148,7 +148,7 @@ void draw() {
     g.drawString(otherMisses >= WIN ? "YOU WIN" : "YOU LOSE", 160, 80);
     g.setTextSize(1);
     g.setTextColor(WHITE);
-    g.drawString("START: new game", 160, 170);
+    g.drawString("Y: new game", 160, 170);
   }
   g.setTextDatum(top_left);
 }
@@ -167,7 +167,7 @@ void loop() {
       otherId = 0;
       hasBall = false;
     } else if (gameOver()) {
-      if (kodeck.pressed(BUTTON_START)) {
+      if (kodeck.pressed(BUTTON_Y)) {
         roundNo++;
         newGame();
       }
