@@ -2,7 +2,7 @@
 //
 //   A      shoot (a short "pew")
 //   B      a bomb: noise, and all shots disappear
-//   START  sound on / off
+//   Y      sound on / off
 //
 // kodeck.pressed(BUTTON_A) is true only in the frame where the button went down,
 // kodeck.held(BUTTON_A) is true for as long as it is held.
@@ -44,7 +44,7 @@ void loop() {
     kodeck.sound.noise(300, 0.7);
   }
 
-  if (kodeck.pressed(BUTTON_START)) {
+  if (kodeck.pressed(BUTTON_Y)) {
     kodeck.sound.mute(!kodeck.sound.muted());
     if (!kodeck.sound.muted()) kodeck.sound.beep(880, 80);
   }
@@ -60,7 +60,7 @@ void loop() {
 
   kodeck.screen.setTextColor(GREY);
   kodeck.screen.setCursor(4, 4);
-  kodeck.screen.print("A shoot   B bomb   START sound ");
+  kodeck.screen.print("A shoot   B bomb   Y sound ");
   kodeck.screen.print(kodeck.sound.muted() ? "off" : "on");
 
   kodeck.show();
