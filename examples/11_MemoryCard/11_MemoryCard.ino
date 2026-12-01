@@ -4,7 +4,7 @@
 // and the last lines of the file /kodeck/notes.txt.
 //   A      add a line to /kodeck/notes.txt
 //   B      show the picture /kodeck/picture.png (.jpg and .bmp also work), up to 320 x 240
-//   START  read the card again (after you put a card in)
+//   Y      read the card again (after you put a card in)
 //
 // This example writes only into the kodeck folder on the card, and only when you press A.
 // The card must be formatted as FAT32.
@@ -84,7 +84,7 @@ void loop() {
     return;
   }
 
-  if (kodeck.pressed(BUTTON_START)) {
+  if (kodeck.pressed(BUTTON_Y)) {
     message = "";
     readCard();
   }
@@ -107,7 +107,7 @@ void loop() {
     g.drawString("No card found.", 8, 40);
     g.setTextColor(WHITE);
     g.drawString("Put a FAT32 microSD card into the slot", 8, 60);
-    g.drawString("and press START.", 8, 72);
+    g.drawString("and press Y.", 8, 72);
     kodeck.show();
     return;
   }
@@ -145,6 +145,6 @@ void loop() {
   g.setTextColor(ORANGE);
   g.drawString(message, 8, 204);
   g.setTextColor(GREY);
-  g.drawString("A add line   B picture   START read again", 8, 224);
+  g.drawString("A add line   B picture   Y read again", 8, 224);
   kodeck.show();
 }
