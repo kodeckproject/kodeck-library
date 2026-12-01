@@ -7,7 +7,7 @@
 // appears at the top of your friend's screen and keeps flying down towards their ship.
 // The orange mark at the top shows where your friend's ship is. Five hits and the round is over.
 //
-//   stick  move          A  shoot          START  new round (after the end)
+//   stick  move          A  shoot          Y  new round (after the end)
 //
 // What the consoles tell each other (the Msg struct below):
 //   STATE  ten times per second: "my ship is here, I have this many lives"
@@ -195,7 +195,7 @@ void draw() {
     g.drawString(iWon ? "YOU WIN" : "YOU LOSE", 160, 110);
     g.setTextSize(1);
     g.setTextColor(WHITE);
-    g.drawString("START: new round", 160, 145);
+    g.drawString("Y: new round", 160, 145);
     g.setTextDatum(top_left);
   }
 }
@@ -215,7 +215,7 @@ void loop() {
   }
 
   if (state == PLAYING) play();
-  if (state == OVER && kodeck.pressed(BUTTON_START)) {
+  if (state == OVER && kodeck.pressed(BUTTON_Y)) {
     roundNo++;
     newRound();
   }
