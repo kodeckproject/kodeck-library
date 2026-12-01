@@ -4,6 +4,8 @@
 
 Library for Kodeck, a handheld ESP32-S3 console for learning to program. Screen, stick, buttons, touch, sound, battery, saving, memory card and console-to-console radio, behind one object called `kodeck`.
 
+**Lessons:** [kodeck.tech/lessons](https://kodeck.tech/lessons/) explains examples 01–07 step by step, with a version of each program that runs in the browser.
+
 ```cpp
 #include <Kodeck.h>
 
