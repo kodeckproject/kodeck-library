@@ -1,6 +1,7 @@
 // Kodeck library: pins and settings.
 //
-// The test bench (ESP32-S3-DevKitC-1) and circuit board v0.5 use the same pins.
+// Pins and settings for circuit board v0.5. The test bench (ESP32-S3-DevKitC-1) differs:
+// buttons A 17, B 18, Y 47, X 0, LCD_ROTATION 1, touch X inverted, stick not inverted.
 // If something on your console behaves differently (colours inverted, stick axes swapped,
 // the touch point appears in the wrong place), change the settings at the end of this file.
 #pragma once
@@ -29,10 +30,11 @@ constexpr int PIN_STICK_Y = 5;
 
 // ---------- Buttons: to GND, internal pull-up ----------
 // Diamond like an Xbox pad: Y top, B right, A bottom, X left. L and R on the top edge.
-constexpr int PIN_BTN_A      = 17;
-constexpr int PIN_BTN_B      = 18;
-constexpr int PIN_BTN_Y      = 47;
-constexpr int PIN_BTN_X      = 0;   // also BOOT: hold X while switching on to reach the bootloader
+// Board v0.5: A = KEY2 (BSW), B = KEY1 (ASW), X = KEY3 (CSW), Y = KEY6 (BOOT), L = SW1, R = SW2.
+constexpr int PIN_BTN_A      = 18;
+constexpr int PIN_BTN_B      = 17;
+constexpr int PIN_BTN_Y      = 0;   // also BOOT: hold Y while switching on to reach the bootloader
+constexpr int PIN_BTN_X      = 47;
 constexpr int PIN_BTN_L      = 42;
 constexpr int PIN_BTN_R      = 16;
 constexpr int PIN_BTN_START  = PIN_BTN_Y;  // older names, still accepted
