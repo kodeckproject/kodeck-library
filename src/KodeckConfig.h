@@ -51,18 +51,18 @@ constexpr int PIN_USB_ADC = 2;  // USB voltage through a 100k/100k divider
 // ---------- Settings ----------
 constexpr bool     LCD_INVERT      = true;      // colours look like a negative: false
 constexpr bool     LCD_BGR         = false;     // red and blue swapped: true
-constexpr uint8_t  LCD_ROTATION    = 1;         // picture upside down: 3
+constexpr uint8_t  LCD_ROTATION    = 3;         // board v0.5 is mounted rotated by 180 degrees; picture upside down: 1
 constexpr uint32_t LCD_FREQ        = 40000000;  // 80000000 is faster, if the picture stays clean
 
 constexpr uint8_t  TOUCH_ADDR      = 0x38;
 constexpr uint32_t TOUCH_I2C_FREQ  = 100000;
 constexpr bool     TOUCH_SWAP_XY   = true;
-constexpr bool     TOUCH_INVERT_X  = true;
-constexpr bool     TOUCH_INVERT_Y  = false;
+constexpr bool     TOUCH_INVERT_X  = false;  // follows the screen: turned with LCD_ROTATION
+constexpr bool     TOUCH_INVERT_Y  = true;
 
 constexpr bool     STICK_SWAP_XY   = false;
-constexpr bool     STICK_INVERT_X  = false;
-constexpr bool     STICK_INVERT_Y  = false;
+constexpr bool     STICK_INVERT_X  = true;   // board v0.5: stick mounted rotated by 180 degrees
+constexpr bool     STICK_INVERT_Y  = true;
 constexpr int      STICK_DEADZONE  = 15;  // percent
 
 constexpr uint32_t AUDIO_RATE      = 22050;
