@@ -135,7 +135,7 @@ int KodeckBattery::percent() const {
 }
 
 bool KodeckBattery::usb() const {
-  return analogReadMilliVolts(kd::PIN_USB_ADC) > 1500;  // half of USB 5 V is about 2.5 V
+  return analogReadMilliVolts(kd::PIN_USB_DET) > 1500;  // USB connected: about 2.5 V, without USB: 0 V
 }
 
 // ======================= Stick =======================
