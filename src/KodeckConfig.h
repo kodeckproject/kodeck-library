@@ -48,7 +48,10 @@ constexpr int PIN_AMP_SD   = 15;  // HIGH: amplifier on, LOW: off
 
 // ---------- Power ----------
 constexpr int PIN_BAT_ADC = 1;  // battery voltage through a 100k/100k divider
-constexpr int PIN_USB_ADC = 2;  // USB voltage through a 100k/100k divider
+// Is USB connected? VBUS before the diode, through a 100k/100k divider:
+// about 2.5 V with USB, 0 V without. The battery never shows up on this pin.
+constexpr int PIN_USB_DET = 2;
+constexpr int PIN_USB_ADC = PIN_USB_DET;  // older name, still accepted
 
 // ---------- Settings ----------
 constexpr bool     LCD_INVERT      = true;      // colours look like a negative: false
