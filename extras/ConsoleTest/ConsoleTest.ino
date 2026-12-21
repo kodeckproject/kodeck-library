@@ -1,6 +1,8 @@
-// ConsoleTest.ino — проверка экрана, стика и карты microSD на макете консоли
+// ConsoleTest.ino — проверка экрана, стика и карты microSD на консоли Kodeck, плата v0.5
 //
-// Плата:      ESP32-S3-DevKitC-1 N16R8, в Arduino IDE — «ESP32S3 Dev Module»
+// Плата:      Kodeck v0.5 (ESP32-S3-WROOM-1 N16R8), в Arduino IDE — «ESP32S3 Dev Module»
+//             Макет на DevKitC: A 17, B 18, Y 47, X 0, LCD_ROTATION 1, STICK_INVERT_X/Y false,
+//             TOUCH_INVERT_X true, TOUCH_INVERT_Y false.
 // Ядро:       esp32 by Espressif Systems 3.x
 // Библиотека: LovyanGFX (Менеджер библиотек → «LovyanGFX» by lovyan03)
 // Экран:      Hosyond 3,2″ IPS 320×240, ILI9341V, SPI
@@ -9,11 +11,11 @@
 //   1. Показывает по очереди RED, GREEN, BLUE, WHITE, BLACK — проверка цветов.
 //   2. Меряет скорость экрана: сколько раз в секунду успевает залить весь экран.
 //   3. Проверяет карту: тип, объём, скорость записи и чтения, пишет /console_test.txt.
-//   4. Калибрует центр стика и рисует его положение. Кнопка BOOT — заново найти центр.
+//   4. Калибрует центр стика и рисует его положение. Кнопка X (держать 1 с) — заново найти центр.
 //   5. Звук через MAX98357A: при старте короткая мелодия, дальше стик играет тон —
 //      высота по оси Y (±1 октава от 440 Гц), громкость — насколько стик отклонён.
-//   6. Кнопки: на экране ряд квадратиков L A B ST R M загорается при нажатии,
-//      каждая кнопка пищит своей нотой. MENU (BOOT) держать 1 с — заново найти центр стика.
+//   6. Кнопки: на экране ряд квадратиков L A B Y R X загорается при нажатии,
+//      каждая кнопка пищит своей нотой. X держать 1 с — заново найти центр стика.
 //   7. Яркость подсветки (ШИМ на IO21): R (IO16) — следующий уровень 100 → 70 → 40 → 15 %,
 //      L (IO42) — предыдущий. Текущая яркость — в заголовке экрана («BL 100%»).
 //   8. Тач FT6336U (I2C, адрес 0x38): справа в заголовке — найден ли он и координаты пальца,
@@ -52,15 +54,14 @@ constexpr int PIN_I2S_LRC  = 6;    // LRC (LRCLK, WS)
 constexpr int PIN_I2S_DIN  = 7;    // DIN
 constexpr int PIN_AMP_SD   = 15;   // SD усилителя: HIGH — включён, LOW — выключен
 // Кнопки: одна ножка — на вывод, другая (по диагонали) — на GND, подтяжка внутренняя
-// Крестовина из 4 кнопок: A, B, START и четвёртая — BOOT (MENU)
-constexpr int PIN_BTN_A     = 17;
-constexpr int PIN_BTN_B     = 18;
-constexpr int PIN_BTN_START = 47;
+// Ромб, как на геймпаде Xbox: Y сверху, B справа, A снизу, X слева
+constexpr int PIN_BTN_A     = 18;
+constexpr int PIN_BTN_B     = 17;
+constexpr int PIN_BTN_Y     = 0;    // она же BOOT
+constexpr int PIN_BTN_X     = 47;
 // Боковые
 constexpr int PIN_BTN_L     = 42;
 constexpr int PIN_BTN_R     = 16;
-// Кнопка BOOT на DevKitC — она же MENU, четвёртая в крестовине
-constexpr int PIN_BOOT     = 0;
 // Тач экрана FT6336U, I2C — через переходник уровней (на гребёнке экрана 4,5 В!)
 constexpr int PIN_TP_SDA   = 3;
 constexpr int PIN_TP_SCL   = 8;
@@ -71,13 +72,13 @@ constexpr int PIN_USB_DET  = 2;   // VBUS TP4056 / 2
 // ---------- Что может понадобиться поменять ----------
 constexpr bool     LCD_INVERT   = true;      // цвета в негативе — поставить false
 constexpr bool     LCD_BGR      = false;     // RED показывается синим — поставить true
-constexpr uint8_t  LCD_ROTATION = 1;         // картинка вверх ногами — поставить 3
+constexpr uint8_t  LCD_ROTATION = 3;         // картинка вверх ногами — поставить 1
 constexpr uint32_t LCD_FREQ     = 40000000;  // потом попробовать 80000000
 constexpr uint32_t SD_FREQ      = 20000000;  // карта не находится — 10000000 или 4000000
 constexpr bool     SD_WRITE_TEST = true;     // false — ничего не писать на карту, только читать
 constexpr bool     STICK_SWAP_XY  = false;   // оси перепутаны — true
-constexpr bool     STICK_INVERT_X = false;   // точка едет не в ту сторону по X — true
-constexpr bool     STICK_INVERT_Y = false;   // то же по Y
+constexpr bool     STICK_INVERT_X = true;    // точка едет не в ту сторону по X — false
+constexpr bool     STICK_INVERT_Y = true;    // то же по Y
 constexpr int      DEADZONE       = 15;      // мёртвая зона в центре, % хода
 constexpr uint32_t AUDIO_RATE     = 22050;   // частота дискретизации, Гц
 constexpr float    AUDIO_VOLUME   = 0.8f;    // громкость 0…1 (1 — максимум); хрипит — уменьшить
@@ -87,16 +88,49 @@ constexpr uint8_t  TOUCH_ADDR     = 0x38;    // адрес FT6336U на шине
 constexpr uint32_t TOUCH_I2C_FREQ = 100000;  // 100 кГц — надёжно через переходник уровней
 // Тач отдаёт координаты «стоя» (240 × 320), экран повёрнут «лёжа» — оси надо переставить.
 constexpr bool     TOUCH_SWAP_XY  = true;    // точка ходит поперёк пальца — поменять
-constexpr bool     TOUCH_INVERT_X = true;    // точка зеркально по горизонтали — поменять
-constexpr bool     TOUCH_INVERT_Y = false;   // точка зеркально по вертикали — поменять
+constexpr bool     TOUCH_INVERT_X = false;   // точка зеркально по горизонтали — поменять
+constexpr bool     TOUCH_INVERT_Y = true;    // точка зеркально по вертикали — поменять
 // Экран и карта на одних проводах, но на разных контроллерах SPI:
 // карта — SPI2 (объект SPI в Arduino), экран — SPI3. Если на одном контроллере,
 // библиотека SD и LovyanGFX мешают друг другу и карта не находится.
 constexpr spi_host_device_t LCD_SPI_HOST = SPI3_HOST;
 
 // ---------- Экран ----------
+// Экран — IPS-модуль с ILI9341V. Стандартные значения LovyanGFX ему не подходят: появляются
+// засветы и след прошлой картинки. Здесь значения производителя модуля: lcdwiki.com,
+// MSP3222/MSP3223, ILI9341V_Init.txt (как в библиотеке Kodeck, проверено на плате v0.5).
+struct KodeckPanel : public lgfx::Panel_ILI9341 {
+ protected:
+  const uint8_t *getInitCommands(uint8_t listno) const override {
+    static constexpr uint8_t list[] = {
+        // команда, число байт, байты
+        0xCF, 3, 0x00, 0xC1, 0x30,
+        0xED, 4, 0x64, 0x03, 0x12, 0x81,
+        0xE8, 3, 0x85, 0x00, 0x78,
+        0xCB, 5, 0x39, 0x2C, 0x00, 0x34, 0x02,
+        0xF7, 1, 0x20,
+        0xEA, 2, 0x00, 0x00,
+        0xC0, 1, 0x13,              // питание
+        0xC1, 1, 0x13,
+        0xC5, 2, 0x1C, 0x35,        // VCOM
+        0xC7, 1, 0xC8,
+        0xB1, 2, 0x00, 0x1B,        // 70 Гц
+        0xF2, 1, 0x00,
+        0x26, 1, 0x01,              // гамма
+        0xE0, 15, 0x0F, 0x35, 0x31, 0x0B, 0x0E, 0x06, 0x49, 0xA7, 0x33, 0x07, 0x0F, 0x03, 0x0C, 0x0A, 0x00,
+        0xE1, 15, 0x00, 0x0A, 0x0F, 0x04, 0x11, 0x08, 0x36, 0x58, 0x4D, 0x07, 0x10, 0x0C, 0x32, 0x34, 0x0F,
+        0xB6, 3, 0x08, 0xC2, 0x27,  // развёртка как в LovyanGFX: от неё зависит LCD_ROTATION
+        0x11, 0 + CMD_INIT_DELAY, 120,  // выход из сна
+        0x38, 0,                        // обычный режим
+        0x29, 0 + CMD_INIT_DELAY, 100,  // включить экран
+        0xFF, 0xFF,                     // конец
+    };
+    return listno == 0 ? list : nullptr;
+  }
+};
+
 class LGFX : public lgfx::LGFX_Device {
-  lgfx::Panel_ILI9341 _panel;
+  KodeckPanel _panel;
   lgfx::Bus_SPI _bus;
 
  public:
@@ -183,7 +217,7 @@ int readAvg(int pin, int n) {
   return sum / n;
 }
 
-// resetRange = true — заново искать края (при старте); false — только центр (кнопка BOOT)
+// resetRange = true — заново искать края (при старте); false — только центр (кнопка X)
 void calibrateCenter(Axis &a, bool resetRange) {
   int c = readAvg(a.pin, 64);
   a.center = c;
@@ -320,9 +354,9 @@ struct Button {
 Button buttons[] = {
   {PIN_BTN_L, "L", 698.5f},
   {PIN_BTN_A, "A", 523.3f},     {PIN_BTN_B, "B", 587.3f},
-  {PIN_BTN_START, "ST", 659.3f},
+  {PIN_BTN_Y, "Y", 659.3f},
   {PIN_BTN_R, "R", 880.0f},
-  {PIN_BOOT, "M", 1046.5f},  // MENU — последняя
+  {PIN_BTN_X, "X", 1046.5f},  // X — последняя
 };
 constexpr int BTN_COUNT = sizeof(buttons) / sizeof(buttons[0]);
 constexpr uint32_t DEBOUNCE_MS = 20;
@@ -729,7 +763,7 @@ void setup() {
 
   backlightInit();
   setBacklight(BL_LEVELS[blIndex]);
-  buttonsInit();  // в том числе BOOT/MENU
+  buttonsInit();
   analogReadResolution(12);
 
   lcd.init();
@@ -797,7 +831,7 @@ void loop() {
     Serial.printf("Backlight %d%%\n", BL_LEVELS[blIndex]);
   }
 
-  // MENU (BOOT) держать 1 с — заново найти центр стика (края не сбрасываются)
+  // X держать 1 с — заново найти центр стика (края не сбрасываются)
   static uint32_t menuSince = 0;
   static bool recentered = false;
   const Button &menu = buttons[BTN_COUNT - 1];
