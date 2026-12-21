@@ -72,12 +72,45 @@ enum KodeckButton : uint8_t {
 };
 
 // ---------- Display ----------
+// The screen module is an IPS panel with the ILI9341V chip. LovyanGFX's own ILI9341 values set
+// VCOM about 1.4 V too low for it, which can give grey blacks and a ghost of the previous picture.
+// These are the module maker's values: lcdwiki.com, MSP3222/MSP3223, ILI9341V_Init.txt.
+struct KodeckPanel : public lgfx::Panel_ILI9341 {
+ protected:
+  const uint8_t* getInitCommands(uint8_t listno) const override {
+    static constexpr uint8_t list[] = {
+        // command, number of bytes, bytes
+        0xCF, 3, 0x00, 0xC1, 0x30,
+        0xED, 4, 0x64, 0x03, 0x12, 0x81,
+        0xE8, 3, 0x85, 0x00, 0x78,
+        0xCB, 5, 0x39, 0x2C, 0x00, 0x34, 0x02,
+        0xF7, 1, 0x20,
+        0xEA, 2, 0x00, 0x00,
+        0xC0, 1, 0x13,              // power
+        0xC1, 1, 0x13,
+        0xC5, 2, 0x1C, 0x35,        // VCOM
+        0xC7, 1, 0xC8,
+        0xB1, 2, 0x00, 0x1B,        // 70 Hz
+        0xF2, 1, 0x00,
+        0x26, 1, 0x01,              // gamma
+        0xE0, 15, 0x0F, 0x35, 0x31, 0x0B, 0x0E, 0x06, 0x49, 0xA7, 0x33, 0x07, 0x0F, 0x03, 0x0C, 0x0A, 0x00,
+        0xE1, 15, 0x00, 0x0A, 0x0F, 0x04, 0x11, 0x08, 0x36, 0x58, 0x4D, 0x07, 0x10, 0x0C, 0x32, 0x34, 0x0F,
+        0xB6, 3, 0x08, 0xC2, 0x27,  // scan direction as in LovyanGFX: LCD_ROTATION relies on it
+        0x11, 0 + CMD_INIT_DELAY, 120,  // leave sleep
+        0x38, 0,                        // idle mode off
+        0x29, 0 + CMD_INIT_DELAY, 100,  // display on
+        0xFF, 0xFF,                     // end
+    };
+    return listno == 0 ? list : nullptr;
+  }
+};
+
 class KodeckDisplay : public lgfx::LGFX_Device {
  public:
   KodeckDisplay();
 
  private:
-  lgfx::Panel_ILI9341 _panel;
+  KodeckPanel _panel;
   lgfx::Bus_SPI _bus;
   lgfx::Light_PWM _light;
 };
