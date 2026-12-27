@@ -70,13 +70,13 @@ Testing on the hardware, in this order: 00 on one console, then 01–07, then 09
 
 Colours: `BLACK`, `WHITE`, `GREY`, `DARKGREY`, `RED`, `GREEN`, `BLUE`, `NAVY`, `CYAN`, `YELLOW`, `ORANGE`, `PURPLE`, `PINK`.
 
-Pins and settings (colour inversion, stick axes, touch orientation) are in `src/KodeckConfig.h`. The test bench and circuit board v0.5 use the same pins.
+Pins and settings (colour inversion, stick axes, touch orientation) are in `src/KodeckConfig.h`. They are set for circuit board v0.5; the top of the file lists what is different on the first test bench (ESP32-S3-DevKitC-1).
 
 ## Status
 
-Alpha. Version 0.1.0 is the first release: examples 00–10 compile with esp32 core 3.3.13 and 4.0.0; testing on the test bench and on board v0.5 is next.
+Alpha. Version 0.2.0 has the settings for circuit board v0.5: the screen, stick, touch and buttons work on it. All examples compile with esp32 core 3.3.13 and 4.0.0; testing every example on the console is next. If your console has board v0.5, do not use version 0.1.0: its picture and stick are upside down there.
 
-In development for 0.2.0: memory card support (`kodeck.card`, example 11). It compiles, but has not been tested on hardware yet. The card shares the display's wires, so each card call briefly takes them over; use the card between levels or on a button press, not in every frame.
+Memory card support (`kodeck.card`, example 11) is new in 0.2.0. It compiles, but has not been tested on hardware yet. The card shares the display's wires, so each card call briefly takes them over; use the card between levels or on a button press, not in every frame.
 
 Every change is compiled automatically on both cores (see the badge at the top). Found a problem? Open an issue or write in the Kodeck Discord: https://discord.gg/yqZJzbS3y
 
